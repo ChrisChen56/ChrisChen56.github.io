@@ -1815,10 +1815,12 @@
         saveCacheToLocal();
         setSyncPill("online", "🟢 雲端已同步");
         renderAllViews();
-      } catch (err) {
-        console.warn("Supabase 同步異常，維持離線快取:", err);
-        setSyncPill("offline", "🟡 離線快取模式（網路不穩）");
-      }
+
+} catch (err) {
+  console.error("Supabase 同步異常:", err);
+  const reason = err?.message || err?.details || "網路不穩";
+  setSyncPill("offline", `🟡 離線快取（${reason}）`);
+}
     }
 
     let realtimeSubscribed = false;
