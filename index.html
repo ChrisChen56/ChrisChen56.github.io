@@ -28,6 +28,7 @@
       --pine-tint: #E9F4F1;      /* 完成狀態柔和底色 */
       --water-blue: #7FB9D6;     /* 觀光景點識別色：淺水藍 */
       --water-tint: #EDF6FA;     /* 景點卡片柔和底色 */
+      --snow-tint: #EBF3FA;      /* 降雪提示底色 */
       --neutral-tint: #F5F7F8;   /* 機場與飯店中性色底 */
       --text-main: #1E2E44;      /* 主要文字深色 */
       --text-muted: #52647C;     /* 次要說明文字 */
@@ -465,14 +466,14 @@
     }
 
     /* ==========================================================================
-       五、每日行程（日期列、Sticky 摘要、裝置即時天氣預報、時間軸 CRUD、個人/共同記帳 Tab）
+       五、每日行程（固定在 Tab 內的當日資訊＋逐時天氣預報＋編輯模式與拖曳排序）
        ========================================================================== */
     .day-selector {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding: 4px 2px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       scrollbar-width: thin;
     }
 
@@ -498,92 +499,127 @@
     .day-pill-top { font-size: 0.8125rem; font-weight: 700; opacity: 0.9; }
     .day-pill-date { font-size: 1rem; font-weight: 900; }
 
-    /* Sticky 每日摘要（整合裝置當地即時天氣預報＋當晚住宿） */
-    .sticky-summary {
-      position: sticky;
-      top: 8px;
-      z-index: 40;
+    /* 固定在「每日行程」分頁內的天氣與住宿資訊卡（不 sticky） */
+    .daily-info-card {
       background-color: var(--card-white);
-      border: 2px solid var(--hakata-blue);
+      border: var(--border-w) solid var(--hakata-blue);
       border-radius: var(--radius-lg);
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
 
-    .sticky-main-row {
+    .daily-hotel-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed #B8C8D8;
+      flex-wrap: wrap;
     }
 
-    .sticky-weather-mini {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sticky-w-icon { font-size: 1.75rem; line-height: 1; }
-    .sticky-temp { font-weight: 900; font-size: 1rem; color: var(--hakata-blue); }
-    .sticky-rain { font-size: 0.875rem; color: var(--text-muted); font-weight: 500; }
-
-    .sticky-actions { display: flex; align-items: center; gap: 6px; }
-
-    .mini-map-btn,
-    .sticky-toggle-btn {
+    .mini-map-btn {
       min-height: 40px;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.875rem;
       font-weight: 700;
-      cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      background-color: var(--hakata-blue);
+      color: #FFFFFF;
+      border: 1.5px solid var(--hakata-blue);
     }
 
-    .mini-map-btn { background-color: var(--hakata-blue); color: #FFFFFF; border: 1.5px solid var(--hakata-blue); }
-    .sticky-toggle-btn { background-color: var(--bg-mint); color: var(--hakata-blue); border: 1.5px solid var(--hakata-blue); }
+    .hourly-weather-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
 
-    .sticky-hotel-line {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #B8C8D8;
-      font-size: 0.9375rem;
+    .snow-alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--snow-tint);
+      color: var(--hakata-blue);
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 0.875rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .hourly-scroll-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: thin;
+    }
+
+    .hour-chip {
+      flex: 0 0 auto;
+      min-width: 78px;
+      background-color: var(--water-tint);
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .hour-chip.snow-possible {
+      background-color: var(--snow-tint);
+      border-color: var(--mentaiko-red);
+    }
+
+    .hr-time {
+      font-size: 0.8125rem;
       font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hr-icon {
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .hr-temp {
+      font-size: 1rem;
+      font-weight: 900;
       color: var(--hakata-blue);
     }
 
-    .sticky-expand-details {
-      display: none;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1.5px solid var(--hakata-blue);
-      font-size: 0.9375rem;
+    .hr-rain {
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--text-main);
     }
 
-    .sticky-expand-details.open { display: block; }
-
-    .forecast-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 8px 0;
+    .hr-snow {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      background-color: var(--hakata-blue);
+      border-radius: 6px;
+      padding: 1px 5px;
+      margin-top: 2px;
+      white-space: nowrap;
     }
 
-    .forecast-day-chip {
-      background-color: var(--water-tint);
-      border: 1px solid var(--hakata-blue);
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 0.8125rem;
-    }
-
-    /* 行程時間軸與 CRUD 操作 */
+    /* 編輯模式工具列與提示橫幅 */
     .itinerary-toolbar {
       display: flex;
       justify-content: space-between;
@@ -591,6 +627,85 @@
       gap: 8px;
       margin-bottom: 12px;
       flex-wrap: wrap;
+    }
+
+    .toolbar-btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .edit-mode-toggle-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--hakata-blue);
+      background-color: var(--card-white);
+      color: var(--hakata-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edit-mode-toggle-btn.active {
+      background-color: var(--pine-green);
+      color: #FFFFFF;
+      border-color: var(--pine-green);
+    }
+
+    .edit-hint-banner {
+      background-color: var(--lantern-tint);
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--hakata-blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 拖曳手把與拖曳中樣式 */
+    .drag-handle {
+      min-width: 40px;
+      min-height: 36px;
+      background-color: var(--card-white);
+      color: var(--hakata-blue);
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: grab;
+      touch-action: none; /* 確保手機觸控拖曳不會觸發頁面捲動 */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      background-color: var(--hakata-blue);
+      color: #FFFFFF;
+    }
+
+    .is-dragging {
+      opacity: 0.92;
+      transform: scale(1.015);
+      z-index: 50;
+      position: relative;
+    }
+
+    .is-dragging .event-card,
+    .is-dragging.hotel-card {
+      border: 2.5px solid var(--mentaiko-red);
     }
 
     @keyframes cardSpringIn {
@@ -601,7 +716,7 @@
 
     .timeline-item-wrap {
       animation: cardSpringIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--item-idx, 0) * 55ms);
+      animation-delay: calc(var(--item-idx, 0) * 45ms);
     }
 
     .event-card {
@@ -674,12 +789,16 @@
 
     .event-actions {
       display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .event-actions.edit-active {
       grid-template-columns: 1fr 1fr auto auto;
-      gap: 6px;
     }
 
     @media (max-width: 440px) {
-      .event-actions { grid-template-columns: 1fr 1fr; }
+      .event-actions.edit-active { grid-template-columns: 1fr 1fr; }
     }
 
     .done-toggle-btn,
@@ -742,7 +861,7 @@
 
     .transit-sub { font-size: 0.875rem; color: var(--text-muted); }
 
-    /* 個人 / 共同 切換 Tab 元件（用於當日花費記帳本 & 全程11天支出彙整） */
+    /* 個人 / 共同 切換 Tab 元件 */
     .scope-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -850,6 +969,12 @@
       cursor: pointer;
     }
 
+    .primary-btn.danger {
+      background-color: var(--mentaiko-red);
+      border-color: var(--mentaiko-red);
+      color: #FFFFFF;
+    }
+
     .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .expense-list { list-style: none; margin: 0; padding: 0; }
@@ -947,7 +1072,7 @@
     .check-item.checked .check-text { text-decoration: line-through; color: var(--text-muted); }
 
     /* ==========================================================================
-       七、住宿與實用資訊（共用資料＋停車資訊整合＋完整增刪改）
+       七、住宿與實用資訊（共用資料＋停車資訊整合＋編輯模式與拖曳排序）
        ========================================================================== */
     .hotel-card {
       border: var(--border-w) solid var(--hakata-blue);
@@ -1035,12 +1160,12 @@
     .budget-table td.num, .budget-table th.num { text-align: right; }
 
     /* ==========================================================================
-       八、通用編輯彈窗 Modal（用於行程、住宿、清單增刪改）
+       八、通用編輯彈窗 & 刪除確認彈窗 Modal
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(30, 46, 68, 0.55);
+      background-color: rgba(30, 46, 68, 0.58);
       z-index: 100;
       display: flex;
       align-items: flex-end;
@@ -1061,6 +1186,22 @@
       border: 2px solid var(--hakata-blue);
       border-radius: var(--radius-lg);
       padding: 18px 16px 24px;
+    }
+
+    .confirm-sheet {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--card-white);
+      border: 2px solid var(--mentaiko-red);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+    }
+
+    .confirm-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .modal-header {
@@ -1228,9 +1369,6 @@
       <p style="margin:0 0 12px; font-size:0.9375rem; color:var(--text-muted);">
         登入後，「每日行程」與「住宿速查」為旅伴共同編輯；「行前清單」為個人專屬資料；記帳與支出彙整可自由切換「個人」或「共同」。
       </p>
-      <div id="config-warning-box" class="tz-note hidden" style="margin-bottom:12px;">
-        ⚠️ 尚未設定 Supabase 連線金鑰！請先在 HTML 程式碼頂端的 <code>SUPABASE_URL</code> 與 <code>SUPABASE_ANON_KEY</code> 填入您的專案資料。
-      </div>
       <form id="login-form">
         <div class="auth-field">
           <label for="login-email">Email 帳號</label>
@@ -1297,19 +1435,30 @@
         </div>
       </section>
 
-      <!-- ==================== 分頁二：【每日行程】（共用資料＋增刪改＋裝置即時天氣預報） ==================== -->
+      <!-- ==================== 分頁二：【每日行程】（固定當日資訊＋逐時天氣＋編輯拖曳模式） ==================== -->
       <section id="tab-itinerary" class="tab-panel">
         <div id="day-selector" class="day-selector" role="tablist" aria-label="選擇旅行日期"></div>
 
-        <!-- Sticky 每日摘要（整合裝置當地即時天氣預報與當晚住宿） -->
-        <div id="sticky-summary" class="sticky-summary"></div>
+        <!-- 固定在「每日行程」分頁內的當日住宿與主要區域逐時天氣預報（不 sticky） -->
+        <div id="daily-info-card" class="daily-info-card"></div>
 
         <div class="itinerary-toolbar">
           <div style="display:flex; align-items:center; gap:6px;">
             <strong style="color:var(--hakata-blue); font-size:1.05rem;">當日行程時間軸</strong>
             <span class="scope-badge shared">👥 共同資料</span>
           </div>
-          <button type="button" class="primary-btn" onclick="openEventModal(null)">＋ 新增行程</button>
+          <div class="toolbar-btn-group">
+            <button type="button" id="btn-toggle-itinerary-edit" class="edit-mode-toggle-btn" onclick="toggleItineraryEditMode()">
+              ✏️ 編輯行程
+            </button>
+            <button type="button" id="btn-add-itinerary" class="primary-btn hidden" onclick="openEventModal(null)">
+              ＋ 新增
+            </button>
+          </div>
+        </div>
+
+        <div id="itinerary-edit-banner" class="edit-hint-banner hidden">
+          <span>✋ 編輯模式：按住左側 <strong>⠿</strong> 可上下拖曳排序，或點擊編輯／刪除</span>
         </div>
 
         <div id="timeline-container"></div>
@@ -1349,7 +1498,7 @@
         </div>
       </section>
 
-      <!-- ==================== 分頁三：【行前清單】（個人資料＋增刪改） ==================== -->
+      <!-- ==================== 分頁三：【行前清單】（個人資料＋完整增刪改） ==================== -->
       <section id="tab-checklist" class="tab-panel">
         <div class="card">
           <div class="section-header-row">
@@ -1390,13 +1539,25 @@
         </div>
       </section>
 
-      <!-- ==================== 分頁四：【住宿速查】（共用資料＋增刪改＋停車資訊＋個人/共同支出彙整） ==================== -->
+      <!-- ==================== 分頁四：【住宿速查】（編輯模式＋拖曳排序＋刪除確認＋停車資訊） ==================== -->
       <section id="tab-hotels" class="tab-panel">
         <div class="card">
           <div class="section-header-row">
             <h2 class="section-title">🏨 住宿＆停車速查表 <span class="scope-badge shared">👥 共同資料</span></h2>
-            <button type="button" class="primary-btn" onclick="openHotelModal(null)">＋ 新增住宿</button>
+            <div class="toolbar-btn-group">
+              <button type="button" id="btn-toggle-hotels-edit" class="edit-mode-toggle-btn" onclick="toggleHotelsEditMode()">
+                ✏️ 編輯住宿
+              </button>
+              <button type="button" id="btn-add-hotel" class="primary-btn hidden" onclick="openHotelModal(null)">
+                ＋ 新增
+              </button>
+            </div>
           </div>
+
+          <div id="hotels-edit-banner" class="edit-hint-banner hidden">
+            <span>✋ 編輯模式：按住左側 <strong>⠿</strong> 可拖曳調整住宿順序，或點擊編輯／刪除</span>
+          </div>
+
           <div id="hotels-list-container"></div>
         </div>
 
@@ -1420,7 +1581,6 @@
           <div id="emergency-info-container"></div>
         </div>
 
-        <!-- 全程 11 天旅遊支出彙整（個人 / 共同 Tab 切換） -->
         <div class="card">
           <div class="section-header-row">
             <h2 class="section-title">💰 全程 11 天旅遊支出彙整</h2>
@@ -1445,7 +1605,7 @@
     </main>
   </div>
 
-  <!-- ==================== 通用編輯彈窗 Modal（行程 / 住宿 / 清單編輯） ==================== -->
+  <!-- ==================== 通用編輯彈窗 Modal ==================== -->
   <div id="editor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1456,15 +1616,42 @@
     </div>
   </div>
 
+  <!-- ==================== 刪除確認彈窗 Modal ==================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="confirm-sheet">
+      <h3 class="section-title" style="color:var(--mentaiko-red); margin-bottom:8px;">⚠️ 確認刪除</h3>
+      <p id="confirm-modal-msg" style="margin:0; font-size:1rem; color:var(--text-main);"></p>
+      <div class="confirm-btn-row">
+        <button type="button" class="small-outline-btn" style="min-height:46px;" onclick="closeConfirmModal()">取消</button>
+        <button type="button" id="confirm-modal-ok-btn" class="primary-btn danger" style="min-height:46px;">🗑️ 確定刪除</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ==========================================================================
-       【Supabase 連線設定區】請替換為您 Supabase 專案的 Project URL 與 anon key
+       【Supabase 連線設定區】已預先填入您的專案 URL 與 Anon Key
        ========================================================================== */
     const SUPABASE_URL = "https://ajebisdgjgyqasdesbqh.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable__gZM3jnZzOrLzlBs-2bAHA__DS9IKzW";
 
-    const isConfigured = !SUPABASE_URL.includes("xxxx") && SUPABASE_ANON_KEY !== "zxzxxx";
+    const isConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
     const sbClient = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    /* 每日主要區域座標對照表（用於查詢當天主要區域的逐時天氣預報與降雪機率） */
+    const DAY_AREA_COORDS = {
+      1: { name: "北九州市（小倉・門司港）", lat: 33.8835, lon: 130.8752 },
+      2: { name: "大分縣別府市", lat: 33.2846, lon: 131.4912 },
+      3: { name: "熊本縣阿蘇山區（由布院・草千里）", lat: 32.8842, lon: 131.0853 },
+      4: { name: "高千穗峽・熊本市區", lat: 32.8032, lon: 130.7079 },
+      5: { name: "雲仙・長崎市區", lat: 32.7503, lon: 129.8777 },
+      6: { name: "長崎市區・佐賀鹿島", lat: 33.1112, lon: 130.0972 },
+      7: { name: "佐賀鹿島・柳川・太宰府・鳥栖", lat: 33.3778, lon: 130.5061 },
+      8: { name: "糸島半島・佐賀唐津", lat: 33.5561, lon: 130.1955 },
+      9: { name: "福岡市區（海之中道・博多）", lat: 33.5902, lon: 130.4017 },
+      10: { name: "福岡市區（百道海濱・天神・中洲）", lat: 33.5902, lon: 130.4017 },
+      11: { name: "福岡市區・福岡機場", lat: 33.5859, lon: 130.4507 }
+    };
 
     /* 首次登入自動建立的個人行前清單範本 */
     const DEFAULT_CHECKLIST_TEMPLATE = [
@@ -1489,18 +1676,19 @@
     /* ==========================================================================
        【離線快取與應用程式狀態】
        ========================================================================== */
-    const CACHE_KEY = "kyushu2027_db_cache_v3";
-    const WEATHER_CACHE_KEY = "kyushu2027_device_weather_v1";
+    const CACHE_KEY = "kyushu2027_db_cache_v4";
+    const HOURLY_WEATHER_CACHE_KEY = "kyushu2027_hourly_weather_v1";
 
     let appState = {
       currentUser: null,
       activeTab: "overview",
       selectedDay: 1,
       simMode: "auto",
-      stickyExpanded: false,
-      dailyExpenseScope: "personal", // 'personal' | 'shared'
-      totalExpenseScope: "personal", // 'personal' | 'shared'
-      deviceWeather: JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || "null"),
+      isItineraryEditMode: false,
+      isHotelsEditMode: false,
+      dailyExpenseScope: "personal",
+      totalExpenseScope: "personal",
+      hourlyWeatherByDay: JSON.parse(localStorage.getItem(HOURLY_WEATHER_CACHE_KEY) || "{}"),
       db: {
         settings: {
           trip_title: "2027 九州・福岡自由行",
@@ -1566,119 +1754,135 @@
         .replace(/"/g, "&quot;");
     }
 
+    /* 刪除確認彈窗控制 */
+    let confirmCallback = null;
+    function showConfirmDialog(message, onConfirm) {
+      document.getElementById("confirm-modal-msg").textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      confirmCallback = null;
+    }
+
+    document.getElementById("confirm-modal-ok-btn").addEventListener("click", async () => {
+      const fn = confirmCallback;
+      closeConfirmModal();
+      if (typeof fn === "function") await fn();
+    });
+
     /* ==========================================================================
-       【裝置定位當地即時天氣預報（Geolocation + Open-Meteo API）】
+       【當天主要區域逐時天氣預報 + 降雪機率（Open-Meteo API）】
        ========================================================================== */
     function mapWmoCodeToWeather(code) {
-      if (code === 0) return { icon: "☀️", text: "晴朗無雲" };
+      if (code === 0) return { icon: "☀️", text: "晴朗" };
       if (code === 1 || code === 2) return { icon: "🌤️", text: "晴時多雲" };
-      if (code === 3) return { icon: "☁️", text: "陰天多雲" };
+      if (code === 3) return { icon: "☁️", text: "陰天" };
       if (code === 45 || code === 48) return { icon: "🌫️", text: "起霧" };
-      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: "🌧️", text: "有雨" };
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: "🌧️", text: "降雨" };
       if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: "❄️", text: "降雪" };
       if ([95, 96, 99].includes(code)) return { icon: "⛈️", text: "雷雨" };
       return { icon: "⛅", text: "多雲" };
     }
 
-    function fetchDeviceLocationWeather(forceRefresh = false) {
-      if (!("geolocation" in navigator)) {
-        appState.deviceWeather = {
-          status: "error",
-          message: "此瀏覽器不支援裝置定位功能"
-        };
-        renderStickySummary();
+    async function fetchDayHourlyWeather(dayNum, forceRefresh = false) {
+      const dayObj = appState.db.days.find(d => d.day_num === dayNum);
+      if (!dayObj) return;
+
+      const existing = appState.hourlyWeatherByDay[dayNum];
+      // 快取 30 分鐘內有效
+      if (!forceRefresh && existing && existing.status === "ok" && Date.now() - existing.fetchedAt < 30 * 60 * 1000) {
         return;
       }
 
-      if (forceRefresh || !appState.deviceWeather) {
-        appState.deviceWeather = {
-          ...(appState.deviceWeather || {}),
-          status: "loading"
+      appState.hourlyWeatherByDay[dayNum] = {
+        ...(existing || {}),
+        status: "loading"
+      };
+      if (appState.selectedDay === dayNum) renderDailyInfoCard();
+
+      const coords = DAY_AREA_COORDS[dayNum] || { name: dayObj.city, lat: 33.5902, lon: 130.4017 };
+      const baseUrl = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&hourly=temperature_2m,precipitation_probability,snowfall,weather_code&timezone=Asia%2FTokyo`;
+
+      try {
+        let isExactTripDate = true;
+        // 優先嘗試抓取行程當日（2027-01-XX）的逐時預報
+        let res = await fetch(`${baseUrl}&start_date=${dayObj.full_date}&end_date=${dayObj.full_date}`);
+        if (!res.ok) {
+          // 若距離出發尚超過 16 天（超出預報範圍），自動改抓該區域「今日 24 小時逐時預報」作為參考
+          isExactTripDate = false;
+          res = await fetch(`${baseUrl}&forecast_days=1`);
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const hourly = data.hourly || {};
+        const times = hourly.time || [];
+        const hours = [];
+        let maxSnowProb = 0;
+
+        for (let i = 0; i < Math.min(24, times.length); i++) {
+          const hourLabel = times[i].slice(11, 16); // "00:00" ~ "23:00"
+          const temp = Math.round(hourly.temperature_2m[i]);
+          const rainProb = hourly.precipitation_probability?.[i] ?? 0;
+          const snowfallCm = hourly.snowfall?.[i] ?? 0;
+          const code = hourly.weather_code?.[i] ?? 1;
+          const wInfo = mapWmoCodeToWeather(code);
+
+          // 判斷是否可能下雪（降雪天氣碼、降雪量 > 0、或低溫 <= 2°C）
+          const isSnowCode = [71, 73, 75, 77, 85, 86].includes(code);
+          const snowPossible = isSnowCode || snowfallCm > 0 || temp <= 2;
+          const snowProb = snowPossible
+            ? (isSnowCode || snowfallCm > 0 ? Math.max(rainProb, 25) : rainProb)
+            : 0;
+
+          if (snowPossible && snowProb > maxSnowProb) {
+            maxSnowProb = snowProb;
+          }
+
+          hours.push({
+            time: hourLabel,
+            icon: wInfo.icon,
+            temp,
+            rainProb,
+            snowPossible,
+            snowProb
+          });
+        }
+
+        const updatedAt = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+        appState.hourlyWeatherByDay[dayNum] = {
+          status: "ok",
+          areaName: coords.name,
+          isExactTripDate,
+          targetDateLabel: `${dayObj.date_str}（週${dayObj.weekday}）`,
+          maxSnowProb,
+          hasAnySnowPossible: hours.some(h => h.snowPossible),
+          hours,
+          updatedAt,
+          fetchedAt: Date.now()
         };
-        renderStickySummary();
+        localStorage.setItem(HOURLY_WEATHER_CACHE_KEY, JSON.stringify(appState.hourlyWeatherByDay));
+      } catch (err) {
+        console.warn("逐時天氣查詢失敗:", err);
+        appState.hourlyWeatherByDay[dayNum] = {
+          ...(existing || {}),
+          status: existing?.hours ? "ok" : "error",
+          errorMsg: "目前離線或無法取得逐時預報"
+        };
       }
 
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const lat = pos.coords.latitude;
-          const lon = pos.coords.longitude;
-          try {
-            // 1. 取得當地即時與未來 4 日天氣預報 (Open-Meteo)
-            const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&current=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4`;
-            // 2. 反向地理編碼取得裝置所在地名稱
-            const geoUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&localityLanguage=zh-Hant`;
-
-            const [wRes, gRes] = await Promise.all([fetch(weatherUrl), fetch(geoUrl)]);
-            const wData = await wRes.json();
-            const gData = await gRes.json();
-
-            const placeName = [gData.principalSubdivision, gData.city || gData.locality]
-              .filter(Boolean)
-              .join(" ") || `座標 ${lat.toFixed(2)}, ${lon.toFixed(2)}`;
-
-            const cur = wData.current || {};
-            const wInfo = mapWmoCodeToWeather(cur.weather_code);
-            const dailyList = [];
-            if (wData.daily && wData.daily.time) {
-              for (let i = 0; i < wData.daily.time.length; i++) {
-                const dInfo = mapWmoCodeToWeather(wData.daily.weather_code[i]);
-                dailyList.push({
-                  date: wData.daily.time[i].slice(5).replace("-", "/"),
-                  icon: dInfo.icon,
-                  max: Math.round(wData.daily.temperature_2m_max[i]),
-                  min: Math.round(wData.daily.temperature_2m_min[i]),
-                  rain: wData.daily.precipitation_probability_max?.[i] ?? 0
-                });
-              }
-            }
-
-            const nowStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
-            appState.deviceWeather = {
-              status: "ok",
-              placeName,
-              icon: wInfo.icon,
-              conditionText: wInfo.text,
-              temp: Math.round(cur.temperature_2m),
-              apparentTemp: Math.round(cur.apparent_temperature),
-              rainProb: cur.precipitation_probability ?? (dailyList[0]?.rain || 0),
-              windSpeed: Math.round(cur.wind_speed_10m || 0),
-              daily: dailyList,
-              updatedAt: nowStr
-            };
-            localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(appState.deviceWeather));
-            renderStickySummary();
-          } catch (err) {
-            console.warn("天氣 API 查詢失敗:", err);
-            if (appState.deviceWeather && appState.deviceWeather.temp !== undefined) {
-              appState.deviceWeather.status = "cached";
-            } else {
-              appState.deviceWeather = { status: "error", message: "目前離線或無法取得氣象資料" };
-            }
-            renderStickySummary();
-          }
-        },
-        (geoErr) => {
-          console.warn("定位失敗:", geoErr);
-          appState.deviceWeather = {
-            status: "denied",
-            message: "尚未開啟裝置定位權限（點擊右側重新定位可授權查詢當地天氣）"
-          };
-          renderStickySummary();
-        },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
-      );
+      if (appState.selectedDay === dayNum) {
+        renderDailyInfoCard();
+      }
     }
 
     /* ==========================================================================
        【認證登入與雲端資料同步】
        ========================================================================== */
     async function initAuthAndData() {
-      if (!isConfigured) {
-        document.getElementById("config-warning-box").classList.remove("hidden");
-        document.getElementById("login-submit-btn").disabled = true;
-        return;
-      }
-
       const hasCache = loadCacheFromLocal();
       const { data: { session } } = await sbClient.auth.getSession();
       if (session) {
@@ -1716,8 +1920,6 @@
       if (appState.currentUser?.email) {
         document.getElementById("current-user-email").textContent = `(${appState.currentUser.email})`;
       }
-
-      fetchDeviceLocationWeather(false);
 
       if (renderCacheImmediately && appState.db.days.length > 0) {
         setSyncPill("offline", "🟡 已載入離線快取，同步中...");
@@ -1782,7 +1984,6 @@
         if (firstErr) throw firstErr;
 
         let checklistData = resChecklist.data || [];
-        // 若此帳號為首次登入且個人清單為空，自動匯入預設清單至其個人帳號
         if (checklistData.length === 0) {
           const seedRows = DEFAULT_CHECKLIST_TEMPLATE.map((item, idx) => ({
             id: `${appState.currentUser.id.slice(0, 8)}-${item.category}-${idx + 1}`,
@@ -1815,12 +2016,12 @@
         saveCacheToLocal();
         setSyncPill("online", "🟢 雲端已同步");
         renderAllViews();
-
-} catch (err) {
-  console.error("Supabase 同步異常:", err);
-  const reason = err?.message || err?.details || "網路不穩";
-  setSyncPill("offline", `🟡 離線快取（${reason}）`);
-}
+        fetchDayHourlyWeather(appState.selectedDay, false);
+      } catch (err) {
+        console.error("Supabase 同步異常:", err);
+        const reason = err?.message || err?.details || "網路不穩";
+        setSyncPill("offline", `🟡 離線快取（${reason}）`);
+      }
     }
 
     let realtimeSubscribed = false;
@@ -1828,7 +2029,7 @@
       if (!sbClient || realtimeSubscribed) return;
       realtimeSubscribed = true;
       sbClient
-        .channel("kyushu-trip-realtime-v3")
+        .channel("kyushu-trip-realtime-v4")
         .on("postgres_changes", { event: "*", schema: "public", table: "trip_events" }, () => syncFromSupabase(false))
         .on("postgres_changes", { event: "*", schema: "public", table: "trip_hotels" }, () => syncFromSupabase(false))
         .on("postgres_changes", { event: "*", schema: "public", table: "trip_expenses" }, () => syncFromSupabase(false))
@@ -1867,7 +2068,10 @@
         panel.classList.toggle("active", panel.id === `tab-${tabName}`);
       });
 
-      if (tabName === "itinerary") renderItineraryAll();
+      if (tabName === "itinerary") {
+        renderItineraryAll();
+        fetchDayHourlyWeather(appState.selectedDay, false);
+      }
       if (tabName === "checklist") renderChecklist();
       if (tabName === "hotels") renderHotelsAndPractical();
     }
@@ -2010,12 +2214,13 @@
     }
 
     /* ==========================================================================
-       【二、每日行程渲染與共用 CRUD】
+       【二、每日行程：固定於 Tab 內的天氣與住宿＋編輯模式拖曳排序】
        ========================================================================== */
     function renderItineraryAll() {
       if (!appState.db.days.length) return;
       renderDaySelector();
-      renderStickySummary();
+      renderDailyInfoCard();
+      updateItineraryEditUI();
       renderTimeline();
       renderDailyExpenses();
     }
@@ -2041,90 +2246,111 @@
     function selectDay(dayNum) {
       appState.selectedDay = dayNum;
       renderItineraryAll();
+      fetchDayHourlyWeather(dayNum, false);
     }
 
-    function renderStickySummary() {
+    function renderDailyInfoCard() {
       const dayObj = appState.db.days.find(d => d.day_num === appState.selectedDay);
       if (!dayObj) return;
 
-      const dw = appState.deviceWeather;
-      let weatherMainHtml = "";
-      let weatherDetailHtml = "";
+      const wData = appState.hourlyWeatherByDay[appState.selectedDay];
+      const coords = DAY_AREA_COORDS[appState.selectedDay] || { name: dayObj.city };
+      let weatherBodyHtml = "";
 
-      if (!dw || dw.status === "loading") {
-        weatherMainHtml = `
-          <span class="sticky-w-icon">📡</span>
-          <div>
-            <div class="sticky-temp">正在定位查詢當地即時天氣...</div>
-            <div class="sticky-rain">Day ${dayObj.day_num} ${escapeHtml(dayObj.city)}・${escapeHtml(dayObj.travel_mode)}</div>
-          </div>
-        `;
-      } else if (dw.status === "ok" || dw.status === "cached") {
-        weatherMainHtml = `
-          <span class="sticky-w-icon">${dw.icon}</span>
-          <div>
-            <div class="sticky-temp">📍 ${escapeHtml(dw.placeName)}｜${dw.temp}°C ${escapeHtml(dw.conditionText)}</div>
-            <div class="sticky-rain">體感 ${dw.apparentTemp}°C・降雨 ${dw.rainProb}%・風速 ${dw.windSpeed}km/h</div>
-          </div>
-        `;
-        const forecastChips = (dw.daily || []).map(fd => `
-          <div class="forecast-day-chip">
-            <div style="font-weight:700;">${fd.date}</div>
-            <div style="font-size:1.15rem;">${fd.icon}</div>
-            <div style="font-weight:700; color:var(--hakata-blue);">${fd.min}°~${fd.max}°</div>
-            <div style="color:var(--text-muted);">☔${fd.rain}%</div>
+      if (!wData || wData.status === "loading") {
+        weatherBodyHtml = `<p style="margin:6px 0 0; color:var(--text-muted); font-weight:700;">📡 正在載入「${escapeHtml(coords.name)}」逐時天氣預報...</p>`;
+      } else if (wData.status === "ok" && wData.hours && wData.hours.length > 0) {
+        const dateNote = wData.isExactTripDate
+          ? `${wData.targetDateLabel} 逐時預報`
+          : `今日逐時預報（出發前 16 日內自動切換為 ${wData.targetDateLabel}）`;
+
+        const snowBannerHtml = wData.hasAnySnowPossible
+          ? `<div class="snow-alert-pill">❄️ 本日部分時段可能降雪（最高降雪機率 ${wData.maxSnowProb}%）</div>`
+          : "";
+
+        const hourChipsHtml = wData.hours.map(h => `
+          <div class="hour-chip ${h.snowPossible ? "snow-possible" : ""}" data-hour="${h.time}">
+            <span class="hr-time">${h.time}</span>
+            <span class="hr-icon">${h.icon}</span>
+            <span class="hr-temp">${h.temp}°C</span>
+            <span class="hr-rain">☔ ${h.rainProb}%</span>
+            ${h.snowPossible ? `<span class="hr-snow">❄️ 降雪 ${h.snowProb}%</span>` : ""}
           </div>
         `).join("");
 
-        weatherDetailHtml = `
-          <div style="margin-bottom:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-              <strong>🌤️ 裝置所在地未來 4 日預報（${dw.updatedAt} 更新）：</strong>
-              <button type="button" class="small-outline-btn" onclick="fetchDeviceLocationWeather(true)">📍 重新定位更新</button>
+        weatherBodyHtml = `
+          <div class="hourly-weather-header">
+            <div>
+              <strong style="color:var(--hakata-blue); font-size:1rem;">🌤️ ${escapeHtml(wData.areaName)}</strong>
+              <div style="font-size:0.8125rem; color:var(--text-muted);">${dateNote}（${wData.updatedAt} 更新）</div>
             </div>
-            <div class="forecast-mini-grid">${forecastChips}</div>
+            <button type="button" class="small-outline-btn" onclick="fetchDayHourlyWeather(${appState.selectedDay}, true)">🔄 更新</button>
           </div>
+          ${snowBannerHtml}
+          <div id="hourly-scroll-row" class="hourly-scroll-row">${hourChipsHtml}</div>
         `;
       } else {
-        weatherMainHtml = `
-          <span class="sticky-w-icon">📍</span>
-          <div>
-            <div class="sticky-temp">當地天氣未定位</div>
-            <div class="sticky-rain">${escapeHtml(dw.message || "請允許裝置定位以查詢當地天氣")}</div>
-          </div>
-        `;
-        weatherDetailHtml = `
-          <div style="margin-bottom:8px;">
-            <button type="button" class="small-outline-btn" onclick="fetchDeviceLocationWeather(true)">📍 授權定位並查詢當地天氣</button>
+        weatherBodyHtml = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="color:var(--text-muted); font-weight:700;">⚠️ ${escapeHtml(wData?.errorMsg || "暫無逐時氣象資料")}</span>
+            <button type="button" class="small-outline-btn" onclick="fetchDayHourlyWeather(${appState.selectedDay}, true)">🔄 重試</button>
           </div>
         `;
       }
 
-      const container = document.getElementById("sticky-summary");
+      const container = document.getElementById("daily-info-card");
       container.innerHTML = `
-        <div class="sticky-main-row">
-          <div class="sticky-weather-mini">${weatherMainHtml}</div>
-          <div class="sticky-actions">
-            <a href="${getMapUrl(dayObj.hotel_map_query)}" target="_blank" rel="noopener noreferrer" class="mini-map-btn">📍 住宿</a>
-            <button type="button" class="sticky-toggle-btn" onclick="toggleStickyDetails()">
-              ${appState.stickyExpanded ? "收合 ▴" : "詳情 ▾"}
-            </button>
+        <div class="daily-hotel-banner">
+          <div style="flex:1; min-width:200px;">
+            <div style="font-size:0.8125rem; font-weight:700; color:var(--mentaiko-red);">
+              Day ${dayObj.day_num}（${dayObj.date_str} 週${dayObj.weekday}）｜${escapeHtml(dayObj.travel_mode)}
+            </div>
+            <div style="font-size:1.05rem; font-weight:900; color:var(--hakata-blue);">
+              🏨 ${escapeHtml(dayObj.hotel_name)}
+            </div>
+            <div style="font-size:0.875rem; color:var(--text-muted);">${escapeHtml(dayObj.hotel_station)}</div>
           </div>
+          <a href="${getMapUrl(dayObj.hotel_map_query)}" target="_blank" rel="noopener noreferrer" class="mini-map-btn">
+            📍 住宿地圖
+          </a>
         </div>
-        <div class="sticky-hotel-line">
-          <span>🏨 Day ${dayObj.day_num} 住宿：${escapeHtml(dayObj.hotel_name)}</span>
-        </div>
-        <div class="sticky-expand-details ${appState.stickyExpanded ? "open" : ""}">
-          ${weatherDetailHtml}
-          <p style="margin:0 0 4px;"><strong>📍 飯店地址：</strong>${escapeHtml(dayObj.hotel_address)}</p>
-          <p style="margin:0;"><strong>🅿️ 交通與停車：</strong>${escapeHtml(dayObj.hotel_station)}</p>
-        </div>
+        ${weatherBodyHtml}
       `;
+
+      // 自動將橫向時間軸捲動至白天 08:00 位置，方便直接查看白天活動時段
+      const row = document.getElementById("hourly-scroll-row");
+      if (row) {
+        const chip08 = row.querySelector('[data-hour="08:00"]');
+        if (chip08) {
+          row.scrollLeft = Math.max(0, chip08.offsetLeft - row.offsetLeft - 8);
+        }
+      }
     }
 
-    function toggleStickyDetails() {
-      appState.stickyExpanded = !appState.stickyExpanded;
-      renderStickySummary();
+    /* 切換「每日行程」編輯模式 */
+    function toggleItineraryEditMode() {
+      appState.isItineraryEditMode = !appState.isItineraryEditMode;
+      updateItineraryEditUI();
+      renderTimeline();
+    }
+
+    function updateItineraryEditUI() {
+      const btn = document.getElementById("btn-toggle-itinerary-edit");
+      const addBtn = document.getElementById("btn-add-itinerary");
+      const banner = document.getElementById("itinerary-edit-banner");
+      if (!btn) return;
+
+      if (appState.isItineraryEditMode) {
+        btn.classList.add("active");
+        btn.innerHTML = "✓ 完成編輯";
+        addBtn.classList.remove("hidden");
+        banner.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.innerHTML = "✏️ 編輯行程";
+        addBtn.classList.add("hidden");
+        banner.classList.add("hidden");
+      }
     }
 
     async function toggleSpotDone(eventId) {
@@ -2155,6 +2381,7 @@
         .sort((a, b) => a.sort_order - b.sort_order);
 
       const container = document.getElementById("timeline-container");
+      const isEdit = appState.isItineraryEditMode;
       const typeMeta = {
         spot: { label: "📸 觀光景點", cls: "type-spot" },
         food: { label: "🍜 美食餐廳", cls: "type-food" },
@@ -2163,7 +2390,7 @@
       };
 
       if (items.length === 0) {
-        container.innerHTML = `<div class="card">本日尚無行程，請點擊右上角「＋ 新增行程」。</div>`;
+        container.innerHTML = `<div class="card">本日尚無行程，點擊「✏️ 編輯行程」即可新增。</div>`;
         return;
       }
 
@@ -2198,11 +2425,21 @@
           `;
         }
 
+        const editBtnsHtml = isEdit
+          ? `
+            <button type="button" class="icon-action-btn" onclick="openEventModal('${item.id}')" aria-label="編輯行程">✏️ 編輯</button>
+            <button type="button" class="icon-action-btn danger" onclick="confirmDeleteEvent('${item.id}')" aria-label="刪除行程">🗑️ 刪除</button>
+          `
+          : "";
+
         return `
-          <div class="timeline-item-wrap" style="--item-idx:${idx};">
+          <div class="timeline-item-wrap" data-id="${item.id}" style="--item-idx:${idx};">
             <article class="event-card ${meta.cls} ${isDone ? "completed" : ""}">
               <div class="event-card-header">
-                <span class="event-time-badge">🕒 ${escapeHtml(item.time_range)}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${isEdit ? `<button type="button" class="drag-handle" aria-label="拖曳調整順序" title="按住上下拖曳排序">⠿</button>` : ""}
+                  <span class="event-time-badge">🕒 ${escapeHtml(item.time_range)}</span>
+                </div>
                 <div>
                   ${item.must_go ? `<span class="must-go-badge">★ 必去</span>` : ""}
                   <span style="margin-left:4px; font-size:0.875rem;">${meta.label}</span>
@@ -2216,15 +2453,14 @@
                 </div>
                 <p class="event-desc">${escapeHtml(item.description || "")}</p>
                 ${extraBoxHtml}
-                <div class="event-actions">
+                <div class="event-actions ${isEdit ? "edit-active" : ""}">
                   <button type="button" class="done-toggle-btn ${isDone ? "is-done" : ""}" onclick="toggleSpotDone('${item.id}')">
                     ${isDone ? "✓ 已打卡" : "○ 打卡"}
                   </button>
                   <a href="${getMapUrl(item.map_query || item.title)}" target="_blank" rel="noopener noreferrer" class="card-map-btn">
                     📍 地圖
                   </a>
-                  <button type="button" class="icon-action-btn" onclick="openEventModal('${item.id}')" aria-label="編輯行程">✏️</button>
-                  <button type="button" class="icon-action-btn danger" onclick="deleteEvent('${item.id}')" aria-label="刪除行程">🗑️</button>
+                  ${editBtnsHtml}
                 </div>
               </div>
             </article>
@@ -2232,9 +2468,91 @@
           </div>
         `;
       }).join("");
+
+      if (isEdit) {
+        attachDragReorder({
+          containerId: "timeline-container",
+          itemSelector: ".timeline-item-wrap",
+          handleSelector: ".drag-handle",
+          onReorderComplete: handleEventsReordered
+        });
+      }
     }
 
-    /* 每日行程增刪改 Modal */
+    async function handleEventsReordered(orderedIds) {
+      const updates = [];
+      orderedIds.forEach((id, index) => {
+        const ev = appState.db.events.find(x => x.id === id);
+        if (ev) {
+          ev.sort_order = index + 1;
+          ev.updated_at = new Date().toISOString();
+          updates.push({ ...ev });
+        }
+      });
+
+      saveCacheToLocal();
+      renderTimeline();
+
+      if (sbClient && updates.length > 0) {
+        const { error } = await sbClient.from("trip_events").upsert(updates);
+        if (error) {
+          setSyncPill("error", "⚠️ 排序同步失敗");
+        } else {
+          setSyncPill("online", "🟢 順序已同步至雲端");
+        }
+      }
+    }
+
+    /* 通用觸控／滑鼠拖曳排序（支援手機觸控 Pointer Events） */
+    function attachDragReorder({ containerId, itemSelector, handleSelector, onReorderComplete }) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const handles = container.querySelectorAll(handleSelector);
+      handles.forEach(handle => {
+        handle.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          const draggedItem = handle.closest(itemSelector);
+          if (!draggedItem) return;
+
+          handle.setPointerCapture(e.pointerId);
+          draggedItem.classList.add("is-dragging");
+
+          const onPointerMove = (moveEvent) => {
+            const clientY = moveEvent.clientY;
+            const siblings = [...container.querySelectorAll(itemSelector)].filter(el => el !== draggedItem);
+
+            for (const sib of siblings) {
+              const rect = sib.getBoundingClientRect();
+              const midY = rect.top + rect.height / 2;
+              if (clientY < midY && draggedItem.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_PRECEDING) {
+                container.insertBefore(draggedItem, sib);
+                break;
+              } else if (clientY > midY && draggedItem.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING) {
+                container.insertBefore(draggedItem, sib.nextSibling);
+                break;
+              }
+            }
+          };
+
+          const onPointerUp = () => {
+            draggedItem.classList.remove("is-dragging");
+            handle.removeEventListener("pointermove", onPointerMove);
+            handle.removeEventListener("pointerup", onPointerUp);
+            handle.removeEventListener("pointercancel", onPointerUp);
+
+            const newIds = [...container.querySelectorAll(itemSelector)].map(el => el.getAttribute("data-id"));
+            onReorderComplete(newIds);
+          };
+
+          handle.addEventListener("pointermove", onPointerMove);
+          handle.addEventListener("pointerup", onPointerUp);
+          handle.addEventListener("pointercancel", onPointerUp);
+        });
+      });
+    }
+
+    /* 每日行程新增／編輯 Modal 與刪除確認 */
     function openEventModal(eventId) {
       const isEdit = !!eventId;
       const ev = isEdit
@@ -2275,7 +2593,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>排序順序（數字越小越上面）</label>
+              <label>排序順序（也可直接拖曳卡片）</label>
               <input type="number" id="ev-sort" class="text-input" value="${ev.sort_order}" min="1" required />
             </div>
           </div>
@@ -2427,16 +2745,19 @@
       });
     }
 
-    async function deleteEvent(eventId) {
-      if (!confirm("確定要刪除這筆共用行程嗎？所有旅伴都會同步移除。")) return;
-      appState.db.events = appState.db.events.filter(x => x.id !== eventId);
-      saveCacheToLocal();
-      renderTimeline();
+    function confirmDeleteEvent(eventId) {
+      const ev = appState.db.events.find(x => x.id === eventId);
+      const label = ev ? `「${ev.time_range} ${ev.title}」` : "此筆行程";
+      showConfirmDialog(`確定要刪除共用行程 ${label} 嗎？刪除後所有旅伴的行程表也會同步移除。`, async () => {
+        appState.db.events = appState.db.events.filter(x => x.id !== eventId);
+        saveCacheToLocal();
+        renderTimeline();
 
-      if (sbClient) {
-        const { error } = await sbClient.from("trip_events").delete().eq("id", eventId);
-        if (!error) setSyncPill("online", "🟢 雲端已同步");
-      }
+        if (sbClient) {
+          const { error } = await sbClient.from("trip_events").delete().eq("id", eventId);
+          if (!error) setSyncPill("online", "🟢 雲端已同步");
+        }
+      });
     }
 
     function closeModal() {
@@ -2525,16 +2846,20 @@
       });
     }
 
-    async function deleteExpense(expId) {
-      appState.db.expenses = appState.db.expenses.filter(x => x.id !== expId);
-      saveCacheToLocal();
-      renderDailyExpenses();
-      renderHotelsAndPractical();
+    function confirmDeleteExpense(expId) {
+      const target = appState.db.expenses.find(x => x.id === expId);
+      const label = target ? `「${target.item_name} ¥${target.jpy_amount}」` : "此筆花費";
+      showConfirmDialog(`確定要刪除記帳項目 ${label} 嗎？`, async () => {
+        appState.db.expenses = appState.db.expenses.filter(x => x.id !== expId);
+        saveCacheToLocal();
+        renderDailyExpenses();
+        renderHotelsAndPractical();
 
-      if (sbClient && !String(expId).startsWith("temp-")) {
-        const { error } = await sbClient.from("trip_expenses").delete().eq("id", expId);
-        if (!error) setSyncPill("online", "🟢 雲端已同步");
-      }
+        if (sbClient && !String(expId).startsWith("temp-")) {
+          const { error } = await sbClient.from("trip_expenses").delete().eq("id", expId);
+          if (!error) setSyncPill("online", "🟢 雲端已同步");
+        }
+      });
     }
 
     function renderDailyExpenses() {
@@ -2563,7 +2888,7 @@
                 <strong>${escapeHtml(item.item_name)}</strong>
                 <div style="font-size:0.875rem; color:var(--text-muted);">¥${item.jpy_amount.toLocaleString()} ≈ NT$${twd.toLocaleString()}</div>
               </div>
-              <button type="button" class="del-btn" onclick="deleteExpense('${item.id}')" aria-label="刪除">✕</button>
+              <button type="button" class="del-btn" onclick="confirmDeleteExpense('${item.id}')" aria-label="刪除">✕</button>
             </li>
           `;
         }).join("");
@@ -2674,15 +2999,19 @@
       });
     }
 
-    async function removeCheckItem(itemId) {
-      appState.db.checklist = appState.db.checklist.filter(x => x.id !== itemId);
-      saveCacheToLocal();
-      renderChecklist();
+    function confirmRemoveCheckItem(itemId) {
+      const target = appState.db.checklist.find(x => x.id === itemId);
+      const label = target ? `「${target.item_text}」` : "此清單項目";
+      showConfirmDialog(`確定要刪除個人清單項目 ${label} 嗎？`, async () => {
+        appState.db.checklist = appState.db.checklist.filter(x => x.id !== itemId);
+        saveCacheToLocal();
+        renderChecklist();
 
-      if (sbClient) {
-        const { error } = await sbClient.from("trip_checklist").delete().eq("id", itemId);
-        if (!error) setSyncPill("online", "🟢 雲端已同步");
-      }
+        if (sbClient) {
+          const { error } = await sbClient.from("trip_checklist").delete().eq("id", itemId);
+          if (!error) setSyncPill("online", "🟢 雲端已同步");
+        }
+      });
     }
 
     function renderChecklist() {
@@ -2706,15 +3035,40 @@
               <span class="check-text">${escapeHtml(item.item_text)}</span>
             </label>
             <button type="button" class="edit-mini-btn" onclick="openChecklistEditModal('${item.id}')" aria-label="編輯項目">✏️</button>
-            <button type="button" class="del-btn" onclick="removeCheckItem('${item.id}')" aria-label="移除項目">✕</button>
+            <button type="button" class="del-btn" onclick="confirmRemoveCheckItem('${item.id}')" aria-label="移除項目">✕</button>
           </li>
         `).join("");
       });
     }
 
     /* ==========================================================================
-       【四、住宿速查（共用 CRUD＋停車資訊整合）＆ 全程 11 天支出彙整（個人/共同 Tab）】
+       【四、住宿速查（編輯模式＋拖曳排序＋刪除確認＋停車資訊）＆ 全程支出彙整】
        ========================================================================== */
+    function toggleHotelsEditMode() {
+      appState.isHotelsEditMode = !appState.isHotelsEditMode;
+      updateHotelsEditUI();
+      renderHotelsAndPractical();
+    }
+
+    function updateHotelsEditUI() {
+      const btn = document.getElementById("btn-toggle-hotels-edit");
+      const addBtn = document.getElementById("btn-add-hotel");
+      const banner = document.getElementById("hotels-edit-banner");
+      if (!btn) return;
+
+      if (appState.isHotelsEditMode) {
+        btn.classList.add("active");
+        btn.innerHTML = "✓ 完成編輯";
+        addBtn.classList.remove("hidden");
+        banner.classList.remove("hidden");
+      } else {
+        btn.classList.remove("active");
+        btn.innerHTML = "✏️ 編輯住宿";
+        addBtn.classList.add("hidden");
+        banner.classList.add("hidden");
+      }
+    }
+
     function setTotalExpenseScope(scope) {
       appState.totalExpenseScope = scope;
       document.getElementById("total-exp-tab-personal").classList.toggle("active", scope === "personal");
@@ -2723,18 +3077,24 @@
     }
 
     function renderHotelsAndPractical() {
-      // 1. 住宿＆停車卡片（共用可增刪改）
+      updateHotelsEditUI();
       const hotelsEl = document.getElementById("hotels-list-container");
       const sortedHotels = [...appState.db.hotels].sort((a, b) => a.sort_order - b.sort_order);
+      const isEdit = appState.isHotelsEditMode;
 
       hotelsEl.innerHTML = sortedHotels.map(h => `
-        <div class="hotel-card">
+        <div class="hotel-card" data-id="${h.id}">
           <div class="hotel-card-top">
-            <span class="hotel-night-tag">${escapeHtml(h.nights)}</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="edit-mini-btn" onclick="openHotelModal('${h.id}')" aria-label="編輯住宿">✏️</button>
-              <button type="button" class="del-btn" onclick="deleteHotel('${h.id}')" aria-label="刪除住宿">🗑️</button>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${isEdit ? `<button type="button" class="drag-handle" aria-label="拖曳調整住宿順序" title="按住上下拖曳排序">⠿</button>` : ""}
+              <span class="hotel-night-tag">${escapeHtml(h.nights)}</span>
             </div>
+            ${isEdit ? `
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="edit-mini-btn" onclick="openHotelModal('${h.id}')" aria-label="編輯住宿">✏️</button>
+                <button type="button" class="del-btn" onclick="confirmDeleteHotel('${h.id}')" aria-label="刪除住宿">🗑️</button>
+              </div>
+            ` : ""}
           </div>
           <h3 class="hotel-name">${escapeHtml(h.name)}</h3>
           <div class="hotel-info-line">📍 <strong>地址：</strong>${escapeHtml(h.address)}</div>
@@ -2759,7 +3119,15 @@
         </div>
       `).join("");
 
-      // 2. 福岡購物與退稅指南
+      if (isEdit) {
+        attachDragReorder({
+          containerId: "hotels-list-container",
+          itemSelector: ".hotel-card",
+          handleSelector: ".drag-handle",
+          onReorderComplete: handleHotelsReordered
+        });
+      }
+
       const shoppingGuides = appState.db.guides.filter(g => g.guide_type === "shopping");
       document.getElementById("shopping-guide-container").innerHTML = shoppingGuides.map(s => `
         <div class="shop-area-block">
@@ -2769,7 +3137,6 @@
         </div>
       `).join("");
 
-      // 3. 訂位編號、保險與緊急電話
       const emergencyInfos = appState.db.guides.filter(g => g.guide_type === "emergency");
       document.getElementById("emergency-info-container").innerHTML = emergencyInfos.map(info => `
         <div style="padding:10px 12px; border:1px solid var(--hakata-blue); border-radius:10px; margin-bottom:8px; background-color:var(--bg-mint);">
@@ -2780,8 +3147,30 @@
         </div>
       `).join("");
 
-      // 4. 全程 11 天旅遊支出彙整（個人 / 共同 Tab）
       renderTotalBudgetTable();
+    }
+
+    async function handleHotelsReordered(orderedIds) {
+      const updates = [];
+      orderedIds.forEach((id, index) => {
+        const h = appState.db.hotels.find(x => x.id === id);
+        if (h) {
+          h.sort_order = index + 1;
+          updates.push({ ...h });
+        }
+      });
+
+      saveCacheToLocal();
+      renderHotelsAndPractical();
+
+      if (sbClient && updates.length > 0) {
+        const { error } = await sbClient.from("trip_hotels").upsert(updates);
+        if (error) {
+          setSyncPill("error", "⚠️ 住宿排序同步失敗");
+        } else {
+          setSyncPill("online", "🟢 住宿順序已同步");
+        }
+      }
     }
 
     function renderTotalBudgetTable() {
@@ -2835,7 +3224,7 @@
       `;
     }
 
-    /* 住宿速查增刪改 Modal */
+    /* 住宿速查新增／編輯 Modal 與刪除確認 */
     function openHotelModal(hotelId) {
       const isEdit = !!hotelId;
       const h = isEdit
@@ -2865,7 +3254,7 @@
               <input type="text" id="ht-nights" class="text-input" value="${escapeHtml(h.nights)}" required />
             </div>
             <div class="form-group">
-              <label>排序順序</label>
+              <label>排序順序（也可直接拖曳卡片）</label>
               <input type="number" id="ht-sort" class="text-input" value="${h.sort_order}" min="1" required />
             </div>
           </div>
@@ -2968,16 +3357,19 @@
       });
     }
 
-    async function deleteHotel(hotelId) {
-      if (!confirm("確定要刪除這筆共用住宿資訊嗎？")) return;
-      appState.db.hotels = appState.db.hotels.filter(x => x.id !== hotelId);
-      saveCacheToLocal();
-      renderHotelsAndPractical();
+    function confirmDeleteHotel(hotelId) {
+      const target = appState.db.hotels.find(x => x.id === hotelId);
+      const label = target ? `「${target.nights} ${target.name}」` : "此筆住宿資訊";
+      showConfirmDialog(`確定要刪除共用住宿 ${label} 嗎？刪除後所有旅伴的住宿速查表也會同步移除。`, async () => {
+        appState.db.hotels = appState.db.hotels.filter(x => x.id !== hotelId);
+        saveCacheToLocal();
+        renderHotelsAndPractical();
 
-      if (sbClient) {
-        const { error } = await sbClient.from("trip_hotels").delete().eq("id", hotelId);
-        if (!error) setSyncPill("online", "🟢 雲端已同步");
-      }
+        if (sbClient) {
+          const { error } = await sbClient.from("trip_hotels").delete().eq("id", hotelId);
+          if (!error) setSyncPill("online", "🟢 雲端已同步");
+        }
+      });
     }
 
     /* ==========================================================================
@@ -2996,6 +3388,10 @@
 
       document.getElementById("editor-modal").addEventListener("click", (e) => {
         if (e.target.id === "editor-modal") closeModal();
+      });
+
+      document.getElementById("confirm-modal").addEventListener("click", (e) => {
+        if (e.target.id === "confirm-modal") closeConfirmModal();
       });
 
       initAuthAndData();
