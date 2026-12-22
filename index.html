@@ -243,6 +243,55 @@
       cursor: pointer;
     }
 
+    /* 登入後精簡標題列（減少手機版高度，僅保留標題與單行雲端狀態） */
+    .hero-card.compact {
+      margin-bottom: 10px;
+    }
+
+    .hero-card.compact .hero-svg-wrap,
+    .hero-card.compact .hero-tag,
+    .hero-card.compact .hero-subtitle {
+      display: none;
+    }
+
+    .hero-card.compact .hero-header-body {
+      padding: 10px 12px;
+    }
+
+    .hero-card.compact .hero-title {
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .hero-card.compact .cloud-status-bar {
+      margin-top: 6px;
+      padding-top: 6px;
+      flex-wrap: nowrap;
+      gap: 6px;
+      font-size: 0.8125rem;
+    }
+
+    .hero-card.compact .sync-pill {
+      display: inline-block;
+      min-width: 0;
+      padding: 2px 8px;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-card.compact .cloud-btn-group {
+      flex-shrink: 0;
+    }
+
+    .hero-card.compact .small-outline-btn {
+      min-height: 30px;
+      padding: 3px 8px;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
     /* 登入區塊 */
     .auth-box {
       background-color: var(--card-white);
@@ -1312,7 +1361,7 @@
   <div class="app-container">
 
     <!-- ==================== 首頁原創福岡主題 SVG 插畫與標題 ==================== -->
-    <header class="hero-card">
+    <header id="hero-card" class="hero-card">
       <div class="hero-svg-wrap" role="img" aria-label="福岡塔、中洲屋台、那珂川與太宰府梅花向量插畫">
         <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="640" height="156" fill="#E2F0F5" />
@@ -1419,10 +1468,7 @@
         <p class="hero-subtitle">2027/01/05 (二) — 01/15 (五)｜個人＆共同雙軌手帳</p>
 
         <div id="cloud-status-bar" class="cloud-status-bar hidden">
-          <div>
-            <span id="sync-status-pill" class="sync-pill">🟢 雲端已同步</span>
-            <span id="current-user-email" style="font-size:0.8125rem; color:var(--text-muted); margin-left:6px;"></span>
-          </div>
+          <span id="sync-status-pill" class="sync-pill">🟢 雲端已同步</span>
           <div class="cloud-btn-group">
             <button type="button" class="small-outline-btn" onclick="syncFromSupabase(true)">🔄 同步</button>
             <button type="button" class="small-outline-btn" onclick="handleLogout()">登出</button>
@@ -2041,18 +2087,17 @@
     }
 
     function showLoginUI() {
+      document.getElementById("hero-card")?.classList.remove("compact");
       document.getElementById("auth-section").classList.remove("hidden");
       document.getElementById("app-main-content").classList.add("hidden");
       document.getElementById("cloud-status-bar").classList.add("hidden");
     }
 
     function showAuthenticatedUI(renderCacheImmediately) {
+      document.getElementById("hero-card")?.classList.add("compact");
       document.getElementById("auth-section").classList.add("hidden");
       document.getElementById("app-main-content").classList.remove("hidden");
       document.getElementById("cloud-status-bar").classList.remove("hidden");
-      if (appState.currentUser?.email) {
-        document.getElementById("current-user-email").textContent = `(${appState.currentUser.email})`;
-      }
 
       if (renderCacheImmediately && appState.db.days.length > 0) {
         setSyncPill("offline", "🟡 已載入離線快取，同步中...");
