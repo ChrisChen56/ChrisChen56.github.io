@@ -410,12 +410,13 @@
     .bp-top.inbound { background-color: var(--pine-green); }
     .bp-body { padding: 16px; }
     .bp-route { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .bp-airport { flex: 1; }
+    .bp-airport { flex: 1; min-width: 0; }
     .bp-airport.right { text-align: right; }
     .bp-code { font-size: 1.75rem; font-weight: 900; color: var(--hakata-blue); line-height: 1.1; }
     .bp-city { font-size: 0.9375rem; font-weight: 700; color: var(--text-main); }
+    .bp-airport-en { font-size: 0.75rem; color: var(--text-muted); line-height: 1.3; }
     .bp-term { font-size: 0.875rem; color: var(--text-muted); }
-    .bp-plane { text-align: center; padding: 0 6px; }
+    .bp-plane { text-align: center; padding: 0 6px; flex-shrink: 0; }
 
     .bp-duration {
       display: block;
@@ -452,8 +453,21 @@
     .bp-divider::after { right: -10px; }
 
     .bp-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 0.9375rem; }
+    .bp-meta-full { grid-column: 1 / -1; }
     .bp-meta-label { display: block; font-size: 0.8125rem; color: var(--text-muted); }
-    .bp-meta-val { font-weight: 700; color: var(--hakata-blue); }
+    .bp-meta-val { font-weight: 700; color: var(--hakata-blue); overflow-wrap: break-word; }
+    .bp-meta-sub { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--text-muted); }
+    .bp-status-ok {
+      display: inline-block;
+      background-color: var(--pine-tint);
+      color: var(--pine-green);
+      border: 1px solid var(--pine-green);
+      border-radius: var(--radius-pill);
+      padding: 0 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
 
     .tz-note {
       margin-top: 10px;
@@ -1421,7 +1435,10 @@
           <div id="countdown-display"></div>
         </div>
 
-        <h2 class="section-title" style="margin-bottom:12px;">✈️ 航班登機證資訊</h2>
+        <h2 class="section-title" style="margin-bottom:8px;">✈️ 航班登機證資訊</h2>
+        <div class="tz-note" style="margin-top:0; margin-bottom:12px;">
+          🪪 <strong>電子機票收據（ELECTRONIC TICKET RECEIPT）：</strong>辦理登機手續時，需攜帶相關有效身分證件或護照（At check-in, you must show a photo ID）。
+        </div>
         <div id="flights-container"></div>
 
         <div class="card">
@@ -1652,6 +1669,66 @@
       10: { name: "福岡市區（百道海濱・天神・中洲）", lat: 33.5902, lon: 130.4017 },
       11: { name: "福岡市區・福岡機場", lat: 33.5859, lon: 130.4507 }
     };
+
+    /* 電子機票收據（ELECTRONIC TICKET RECEIPT）航班資訊（供缺漏欄位補齊與離線顯示） */
+    const DEFAULT_FLIGHTS_DATA = [
+      {
+        direction: "outbound",
+        label: "去程航班｜OUTBOUND",
+        flight_date: "2027/01/05 (二)",
+        airline: "中華航空",
+        airline_en: "CHINA AIRLINES LTD.",
+        flight_no: "CI110",
+        booking_ref: "",
+        booking_status: "OK",
+        from_code: "TPE",
+        from_city: "台北桃園國際機場",
+        from_airport_en: "TAIPEI TAIWAN TAOYUAN INTL",
+        from_terminal: "第 2 航廈（Terminal 2）",
+        dep_time: "2027/01/05 06:50",
+        dep_tz: "台灣時間 GMT+8",
+        to_code: "FUK",
+        to_city: "福岡機場",
+        to_airport_en: "FUKUOKA FUKUOKA",
+        to_terminal: "第 1 航廈（Terminal 1）",
+        arr_time: "2027/01/05 10:00",
+        arr_tz: "日本時間 GMT+9",
+        duration: "02:10",
+        cabin_fare: "Class: TWSHECB, N｜Fare basis: NL",
+        baggage: "1PC",
+        validity: "05Jan2027 / 05Jan2027",
+        special_service: "PRMO - TICKET PROMOTION - CONFIRMED",
+        tz_note: "日本比台灣快 1 小時（飛行 02:10，當地時間 10:00 抵達；抵達後 10:00–12:30 辦理機場租車）。"
+      },
+      {
+        direction: "inbound",
+        label: "回程航班｜INBOUND",
+        flight_date: "2027/01/15 (五)",
+        airline: "中華航空",
+        airline_en: "CHINA AIRLINES LTD.",
+        flight_no: "CI129",
+        booking_ref: "",
+        booking_status: "OK",
+        from_code: "FUK",
+        from_city: "福岡機場",
+        from_airport_en: "FUKUOKA FUKUOKA",
+        from_terminal: "第 1 航廈（Terminal 1）",
+        dep_time: "2027/01/15 18:30",
+        dep_tz: "日本時間 GMT+9",
+        to_code: "TPE",
+        to_city: "台北桃園國際機場",
+        to_airport_en: "TAIPEI TAIWAN TAOYUAN INTL",
+        to_terminal: "第 2 航廈（Terminal 2）",
+        arr_time: "2027/01/15 20:10",
+        arr_tz: "台灣時間 GMT+8",
+        duration: "02:40",
+        cabin_fare: "Class: TWSHECB, H｜Fare basis: HL",
+        baggage: "1PC",
+        validity: "15Jan2027 / 15Jan2027",
+        special_service: "",
+        tz_note: "建議 16:30 前抵達福岡機場第 1 航廈報到；受冬季西風帶影響回程飛行約 02:40，跨時區減 1 小時於 20:10 抵台。"
+      }
+    ];
 
     /* 首次登入自動建立的個人行前清單範本 */
     const DEFAULT_CHECKLIST_TEMPLATE = [
@@ -2159,15 +2236,66 @@
       scrollToMainNav();
     }
 
+    function getMergedFlights() {
+      const dbFlights = Array.isArray(appState.db.flights) ? appState.db.flights : [];
+      if (!dbFlights.length) {
+        return DEFAULT_FLIGHTS_DATA;
+      }
+      return dbFlights.map(row => {
+        const direction = row.direction || (String(row.flight_no || "").includes("129") ? "inbound" : "outbound");
+        const base = DEFAULT_FLIGHTS_DATA.find(item => item.direction === direction);
+        if (!base) return row;
+
+        const cleanBookingRef =
+          row.booking_ref && !String(row.booking_ref).includes("[示範資料]")
+            ? String(row.booking_ref).trim()
+            : "";
+
+        return {
+          ...row,
+          direction: base.direction,
+          label: row.label || base.label,
+          flight_date: base.flight_date,
+          airline: base.airline,
+          airline_en: row.airline_en || base.airline_en,
+          flight_no: base.flight_no,
+          booking_ref: cleanBookingRef,
+          booking_status: row.booking_status || base.booking_status,
+          from_code: base.from_code,
+          from_city: base.from_city,
+          from_airport_en: row.from_airport_en || base.from_airport_en,
+          from_terminal: base.from_terminal,
+          dep_time: base.dep_time,
+          dep_tz: row.dep_tz || base.dep_tz,
+          to_code: base.to_code,
+          to_city: base.to_city,
+          to_airport_en: row.to_airport_en || base.to_airport_en,
+          to_terminal: base.to_terminal,
+          arr_time: base.arr_time,
+          arr_tz: row.arr_tz || base.arr_tz,
+          duration: base.duration,
+          cabin_fare: row.cabin_fare || base.cabin_fare,
+          baggage: row.baggage || base.baggage,
+          validity: row.validity || base.validity,
+          special_service: row.special_service || base.special_service,
+          tz_note: (row.tz_note && !String(row.tz_note).includes("國際線報到")) ? row.tz_note : base.tz_note
+        };
+      });
+    }
+
     function renderFlights() {
       const container = document.getElementById("flights-container");
-      if (!appState.db.flights.length) {
+      if (!container) return;
+      const flights = getMergedFlights();
+      if (!flights.length) {
         container.innerHTML = `<div class="card">載入航班資料中...</div>`;
         return;
       }
-      container.innerHTML = appState.db.flights.map(f => `
+      container.innerHTML = flights.map(f => {
+        const dirClass = f.direction === "inbound" ? "inbound" : "outbound";
+        return `
         <article class="boarding-pass">
-          <div class="bp-top ${f.direction}">
+          <div class="bp-top ${dirClass}">
             <span>${escapeHtml(f.label)}</span>
             <span>${escapeHtml(f.flight_date)}</span>
           </div>
@@ -2176,6 +2304,7 @@
               <div class="bp-airport">
                 <div class="bp-code">${escapeHtml(f.from_code)}</div>
                 <div class="bp-city">${escapeHtml(f.from_city)}</div>
+                ${f.from_airport_en ? `<div class="bp-airport-en">${escapeHtml(f.from_airport_en)}</div>` : ""}
                 <div class="bp-term">${escapeHtml(f.from_terminal)}</div>
               </div>
               <div class="bp-plane">
@@ -2185,32 +2314,63 @@
               <div class="bp-airport right">
                 <div class="bp-code">${escapeHtml(f.to_code)}</div>
                 <div class="bp-city">${escapeHtml(f.to_city)}</div>
+                ${f.to_airport_en ? `<div class="bp-airport-en">${escapeHtml(f.to_airport_en)}</div>` : ""}
                 <div class="bp-term">${escapeHtml(f.to_terminal)}</div>
               </div>
             </div>
             <div class="bp-divider"></div>
             <div class="bp-meta-grid">
               <div>
-                <span class="bp-meta-label">航空公司 / 航班編號</span>
+                <span class="bp-meta-label">承運方 / 銷售方・航班編號</span>
                 <span class="bp-meta-val">${escapeHtml(f.airline)}・${escapeHtml(f.flight_no)}</span>
+                ${f.airline_en ? `<span class="bp-meta-sub">${escapeHtml(f.airline_en)}</span>` : ""}
               </div>
               <div>
-                <span class="bp-meta-label">訂位代號</span>
-                <span class="bp-meta-val">${escapeHtml(f.booking_ref)}</span>
+                <span class="bp-meta-label">${f.booking_ref ? "訂位代號 / 訂位狀態" : "訂位狀態"}</span>
+                <span class="bp-meta-val">
+                  ${f.booking_ref ? `${escapeHtml(f.booking_ref)} ` : ""}${f.booking_status ? `<span class="bp-status-ok">${escapeHtml(f.booking_status)}</span>` : ""}
+                </span>
               </div>
               <div>
                 <span class="bp-meta-label">出發時間</span>
                 <span class="bp-meta-val">${escapeHtml(f.dep_time)}</span>
+                ${f.dep_tz ? `<span class="bp-meta-sub">${escapeHtml(f.dep_tz)}</span>` : ""}
               </div>
               <div>
                 <span class="bp-meta-label">抵達時間</span>
                 <span class="bp-meta-val">${escapeHtml(f.arr_time)}</span>
+                ${f.arr_tz ? `<span class="bp-meta-sub">${escapeHtml(f.arr_tz)}</span>` : ""}
               </div>
+              ${f.baggage ? `
+              <div>
+                <span class="bp-meta-label">行李額度</span>
+                <span class="bp-meta-val">${escapeHtml(f.baggage)}</span>
+              </div>
+              ` : ""}
+              ${f.validity ? `
+              <div>
+                <span class="bp-meta-label">有效期限（NVB / NVA）</span>
+                <span class="bp-meta-val">${escapeHtml(f.validity)}</span>
+              </div>
+              ` : ""}
+              ${f.cabin_fare ? `
+              <div class="bp-meta-full">
+                <span class="bp-meta-label">艙等 / 票價種類</span>
+                <span class="bp-meta-val">${escapeHtml(f.cabin_fare)}</span>
+              </div>
+              ` : ""}
+              ${f.special_service ? `
+              <div class="bp-meta-full">
+                <span class="bp-meta-label">特殊服務要求</span>
+                <span class="bp-meta-val">${escapeHtml(f.special_service)}</span>
+              </div>
+              ` : ""}
             </div>
             ${f.tz_note ? `<div class="tz-note">🕒 <strong>時差與報到提醒：</strong>${escapeHtml(f.tz_note)}</div>` : ""}
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     /* ==========================================================================
@@ -3394,6 +3554,7 @@
         if (e.target.id === "confirm-modal") closeConfirmModal();
       });
 
+      renderFlights();
       initAuthAndData();
     });
   </script>
